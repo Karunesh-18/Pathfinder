@@ -27,9 +27,6 @@ ENV_PATH = HERE.parent.parent / ".env"  # project root .env
 
 
 def load_env_file(path: Path = ENV_PATH) -> None:
-    """Minimal .env loader (no external dependency). Only sets variables
-    that aren't already present in the environment, so real env vars
-    always win over the file."""
     if not path.exists():
         return
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -39,7 +36,7 @@ def load_env_file(path: Path = ENV_PATH) -> None:
         key, _, value = line.partition("=")
         key = key.strip()
         value = value.strip().strip('"').strip("'")
-        os.environ.setdefault(key, value)
+        os.environ[key] = value
 
 
 def get_database_url() -> str | None:

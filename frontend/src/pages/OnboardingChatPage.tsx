@@ -8,6 +8,7 @@ import type { ChatMessage } from '../components/chat/ChatWindow'
 import { ChatWindow } from '../components/chat/ChatWindow'
 import { FollowUpQuestionChips } from '../components/chat/FollowUpQuestionChips'
 import { errorMessage } from '../components/common/ErrorBanner'
+import { Button } from '../components/ui/button'
 import { useAuth } from '../context/AuthContext'
 
 const GREETING =
@@ -72,7 +73,7 @@ export function OnboardingChatPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-1 text-2xl font-semibold">Let's find your path</h1>
+      <h1 className="mb-1 font-display text-2xl font-extrabold">Let's find your path</h1>
       <p className="mb-5 text-sm text-fg-muted">
         Describe your goals and interests in natural language — I'll turn it into a structured plan.
       </p>
@@ -89,17 +90,12 @@ export function OnboardingChatPage() {
         }
       />
 
-      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+      {error && <p className="mt-3 text-sm font-medium text-danger">{error}</p>}
 
       {ready && (
-        <button
-          type="button"
-          onClick={handleBuildPath}
-          disabled={buildPath.isPending}
-          className="mt-4 w-full rounded-full bg-coral px-4 py-3 text-sm font-semibold text-white transition hover:bg-coral-dark disabled:opacity-50 sm:w-auto"
-        >
+        <Button onClick={handleBuildPath} disabled={buildPath.isPending} size="lg" className="mt-4 w-full sm:w-auto">
           {buildPath.isPending ? 'Building your roadmap…' : 'Build my roadmap'}
-        </button>
+        </Button>
       )}
     </div>
   )

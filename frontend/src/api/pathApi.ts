@@ -12,11 +12,11 @@ export function getPath(learnerId: string) {
   return apiClient.get<{ steps: PathStep[] }>(`/api/path/${learnerId}`)
 }
 
-export function usePath(learnerId: string | null) {
+export function usePath(learnerId: string | null, enabled = true) {
   return useQuery({
     queryKey: ['path', learnerId],
     queryFn: () => getPath(learnerId as string),
-    enabled: !!learnerId,
+    enabled: !!learnerId && enabled,
   })
 }
 

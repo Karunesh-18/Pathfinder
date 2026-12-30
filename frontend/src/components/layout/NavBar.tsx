@@ -1,6 +1,9 @@
+import { Compass, Menu } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 import { useAuth } from '../../context/AuthContext'
+import { cn } from '../../lib/cn'
+import { Button, buttonVariants } from '../ui/button'
 import { ThemeToggle } from './ThemeToggle'
 import { UserMenu } from './UserMenu'
 
@@ -14,18 +17,19 @@ const NAV_ITEMS = [
 ]
 
 function navLinkClass({ isActive }: { isActive: boolean }) {
-  return `rounded-md px-3 py-1.5 text-sm font-medium transition ${
-    isActive ? 'bg-navy text-white' : 'text-fg-muted hover:text-fg'
-  }`
+  return cn(
+    'rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition',
+    isActive
+      ? 'border-fg bg-coral text-white shadow-pop'
+      : 'border-transparent text-fg-muted hover:border-border hover:text-fg',
+  )
 }
 
 export function Logo() {
   return (
-    <span className="flex items-center gap-2 text-lg font-semibold">
-      <span className="flex h-7 w-7 items-center justify-center rounded-md bg-navy text-white">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-          <path d="M4 4l16 8-16 8V4z" />
-        </svg>
+    <span className="flex items-center gap-2 font-display text-lg font-extrabold">
+      <span className="flex h-9 w-9 rotate-[-6deg] items-center justify-center rounded-2xl border-2 border-fg bg-lime text-fg shadow-pop">
+        <Compass className="h-5 w-5" strokeWidth={2.5} />
       </span>
       PathFinder
     </span>
@@ -36,7 +40,7 @@ export function NavBar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
   const { user } = useAuth()
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b-2 border-fg/10 bg-bg/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <NavLink to="/" className="shrink-0">
           <Logo />
@@ -57,29 +61,23 @@ export function NavBar({ onOpenMobileNav }: { onOpenMobileNav: () => void }) {
           {user ? (
             <>
               <UserMenu />
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="icon"
                 onClick={onOpenMobileNav}
                 aria-label="Open navigation menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-border md:hidden"
+                className="md:hidden"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </button>
+                <Menu className="h-4 w-4" />
+              </Button>
             </>
           ) : (
             <div className="flex items-center gap-2">
-              <NavLink
-                to="/login"
-                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-fg-muted hover:text-fg"
-              >
+              <NavLink to="/login" className="rounded-full px-3.5 py-2 text-sm font-bold text-fg-muted hover:text-fg">
                 Log in
               </NavLink>
-              <NavLink
-                to="/signup"
-                className="rounded-full bg-coral px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-coral-dark"
-              >
+              <NavLink to="/signup" className={buttonVariants({ size: 'sm' })}>
                 Sign up
               </NavLink>
             </div>

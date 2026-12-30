@@ -5,6 +5,7 @@ import { useProfile } from '../api/learnerApi'
 import { ErrorBanner, errorMessage } from '../components/common/ErrorBanner'
 import { LoadingSkeleton } from '../components/common/LoadingSkeleton'
 import { CourseTreeGraph } from '../components/tree/CourseTreeGraph'
+import { Select } from '../components/ui/select'
 import { useAuth } from '../context/AuthContext'
 
 export function CourseTreePage() {
@@ -28,19 +29,15 @@ export function CourseTreePage() {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Skill tree</h1>
+        <h1 className="font-display text-2xl font-extrabold">Skill tree</h1>
         {rolesQuery.data && (
-          <select
-            value={targetRole ?? ''}
-            onChange={(e) => setSelectedRole(e.target.value)}
-            className="rounded-lg border border-border bg-bg px-3 py-2 text-sm outline-none focus:border-navy"
-          >
+          <Select value={targetRole ?? ''} onChange={(e) => setSelectedRole(e.target.value)} className="w-auto">
             {rolesQuery.data.roles.map((r) => (
               <option key={r.role} value={r.role}>
                 {r.role}
               </option>
             ))}
-          </select>
+          </Select>
         )}
       </div>
       <p className="mb-6 text-sm text-fg-muted">

@@ -12,7 +12,7 @@ export function CourseTreeGraph({ skills }: { skills: SkillTreeNode[] }) {
   const { nodes, edges } = useMemo(() => buildTreeLayout(skills), [skills])
 
   return (
-    <div className="h-[70vh] min-h-[28rem] overflow-hidden rounded-2xl border border-border bg-bg-raised">
+    <div className="h-[70vh] min-h-[28rem] overflow-hidden rounded-3xl border-2 border-fg bg-bg-raised shadow-pop-lg">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -20,8 +20,9 @@ export function CourseTreeGraph({ skills }: { skills: SkillTreeNode[] }) {
         fitView
         proOptions={{ hideAttribution: true }}
         nodesConnectable={false}
+        defaultEdgeOptions={{ style: { stroke: 'var(--color-fg)', strokeWidth: 2 } }}
       >
-        <Background gap={24} />
+        <Background gap={24} color="var(--color-border)" />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>

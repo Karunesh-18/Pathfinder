@@ -1,18 +1,21 @@
+import { X } from 'lucide-react'
+
 import type { ReplanResult } from '../../api/types'
+import { Button } from '../ui/button'
 
 export function ReplanResultBanner({ result, onDismiss }: { result: ReplanResult; onDismiss: () => void }) {
   const delta = result.total_gap_before - result.total_gap_after
 
   return (
     <div
-      className={`flex items-start justify-between gap-3 rounded-xl border p-4 text-sm ${
+      className={`flex items-start justify-between gap-3 rounded-2xl border-2 p-4 text-sm ${
         result.replan_triggered
-          ? 'border-success/30 bg-success/10 text-success'
+          ? 'border-success/40 bg-success/10 text-success'
           : 'border-border bg-bg-raised text-fg-muted'
       }`}
     >
       <div>
-        <p className="font-semibold">
+        <p className="font-bold">
           {result.replan_triggered
             ? `Roadmap rebuilt — ${result.new_path_step_count} steps remaining`
             : 'Progress saved — no replan needed yet'}
@@ -27,11 +30,9 @@ export function ReplanResultBanner({ result, onDismiss }: { result: ReplanResult
           </p>
         )}
       </div>
-      <button type="button" onClick={onDismiss} aria-label="Dismiss" className="shrink-0 opacity-60 hover:opacity-100">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
+      <Button type="button" variant="ghost" size="icon" onClick={onDismiss} aria-label="Dismiss" className="h-7 w-7 shrink-0">
+        <X className="h-4 w-4" />
+      </Button>
     </div>
   )
 }

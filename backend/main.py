@@ -55,15 +55,16 @@ app = FastAPI(
 )
 
 # ALLOWED_ORIGINS: comma-separated list of extra frontend origins to trust
-# (e.g. the deployed Vercel URL). Local dev origins are always included so
-# `npm run dev` keeps working without any env var set.
-_default_origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+# (e.g. the deployed Vercel URL). Local dev origins on any port (5173, 5174, etc.)
+# are permitted by origin regex so `npm run dev` works without extra config.
+_default_origins = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"]
 _extra_origins = [o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_default_origins + _extra_origins,
-    allow_credentials=False,
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )

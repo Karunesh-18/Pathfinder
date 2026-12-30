@@ -13,11 +13,11 @@ export function askQuestion(learnerId: string, question: string, targetRole?: st
   return apiClient.post<{ answer: string }>(`/api/explain/${learnerId}/ask${qs}`, { question })
 }
 
-export function useExplanations(learnerId: string | null, targetRole?: string) {
+export function useExplanations(learnerId: string | null, targetRole?: string, enabled = true) {
   return useQuery({
     queryKey: ['explain', learnerId, targetRole],
     queryFn: () => getExplanations(learnerId as string, targetRole),
-    enabled: !!learnerId,
+    enabled: !!learnerId && enabled,
   })
 }
 

@@ -28,12 +28,12 @@ export function ChatbotPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-1 text-2xl font-semibold">Chatbot</h1>
+      <h1 className="mb-1 font-display text-2xl font-extrabold">Chatbot</h1>
       <p className="mb-5 text-sm text-fg-muted">
         A general-purpose assistant — ask about your plan, specific courses, or anything else on your mind.
       </p>
       <ChatWindow messages={messages} onSend={handleSend} disabled={chat.isPending} placeholder="Ask me anything…" />
-      {error && <p className="mt-3 text-sm text-danger">{error}</p>}
+      {error && <p className="mt-3 text-sm font-medium text-danger">{error}</p>}
     </div>
   )
 }

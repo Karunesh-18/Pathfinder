@@ -4,33 +4,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", var(--font-sans);
 
-  /* Navy & Coral palette */
+  /* Navy, coral & a punchy lime pop for the bold/playful accent */
   --color-navy: #1e3a8a;
   --color-navy-light: #3151ab;
   --color-navy-dark: #142a63;
   --color-coral: #fb7185;
   --color-coral-light: #fda4af;
   --color-coral-dark: #e11d48;
+  --color-lime: #d9f99d;
+  --color-lime-dark: #84cc16;
   --color-success: #22c55e;
   --color-warning: #f59e0b;
   --color-danger: #dc2626;
 
   /* Theme-aware surface tokens — redefined under .dark below */
-  --color-bg: #f8fafc;
+  --color-bg: #fdf9f4;
   --color-bg-raised: #ffffff;
   --color-fg: #0f172a;
-  --color-fg-muted: #475569;
-  --color-border: #e2e8f0;
+  --color-fg-muted: #5b6373;
+  --color-border: #ece4d8;
+
+  --shadow-pop: 0 2px 0 0 var(--color-fg);
+  --shadow-pop-lg: 0 6px 0 0 var(--color-fg);
+  --shadow-glow: 0 8px 30px -8px rgb(251 113 133 / 0.55);
 }
 
 .dark {
-  --color-bg: #0f172a;
-  --color-bg-raised: #16213e;
-  --color-fg: #e2e8f0;
-  --color-fg-muted: #94a3b8;
-  --color-border: #253357;
+  --color-bg: #0f1420;
+  --color-bg-raised: #171d2d;
+  --color-fg: #eef1f8;
+  --color-fg-muted: #9aa3b8;
+  --color-border: #2a3247;
+
+  --shadow-pop: 0 2px 0 0 #000;
+  --shadow-pop-lg: 0 6px 0 0 #000;
 }
 
 html,
@@ -53,4 +63,29 @@ body {
 
 * {
   scrollbar-width: thin;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Playful dotted backdrop for hero/marketing sections */
+.bg-dot-grid {
+  background-image: radial-gradient(var(--color-border) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tw-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--tw-rotate, 0deg));
+  }
+}
+
+.animate-float {
+  animation: float-slow 6s ease-in-out infinite;
 }

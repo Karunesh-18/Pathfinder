@@ -5,10 +5,10 @@ export function ChatBubble({ role, children }: { role: 'user' | 'assistant'; chi
   return (
     <div className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
       <div
-        className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[70%] ${
+        className={`max-w-[85%] whitespace-pre-wrap rounded-3xl border-2 px-4 py-2.5 text-sm leading-relaxed sm:max-w-[70%] ${
           isUser
-            ? 'rounded-br-sm bg-navy text-white'
-            : 'rounded-bl-sm border border-border bg-bg-raised text-fg'
+            ? 'rounded-br-md border-fg bg-navy text-white shadow-pop'
+            : 'rounded-bl-md border-border bg-bg-raised text-fg'
         }`}
       >
         {children}

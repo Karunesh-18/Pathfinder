@@ -3,8 +3,12 @@ import type { FormEvent } from 'react'
 
 import { useSubmitProgress } from '../../api/progressApi'
 import type { ReplanResult } from '../../api/types'
-import { errorMessage } from '../common/ErrorBanner'
 import { useAuth } from '../../context/AuthContext'
+import { errorMessage } from '../common/ErrorBanner'
+import { Button } from '../ui/button'
+import { Card, CardContent } from '../ui/card'
+import { Label } from '../ui/label'
+import { Textarea } from '../ui/input'
 
 export function ProgressUpdateForm({
   onResult,
@@ -33,26 +37,23 @@ export function ProgressUpdateForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-xl border border-border bg-bg-raised p-4">
-      <label htmlFor="progress-text" className="mb-2 block text-sm font-semibold">
-        Log your progress
-      </label>
-      <textarea
-        id="progress-text"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        rows={3}
-        placeholder="e.g. I finished The Complete SQL Bootcamp and feel comfortable with SQL now."
-        className="w-full resize-none rounded-lg border border-border bg-bg px-3 py-2 text-sm outline-none focus:border-navy"
-      />
-      {error && <p className="mt-2 text-xs text-danger">{error}</p>}
-      <button
-        type="submit"
-        disabled={submitProgress.isPending || !text.trim()}
-        className="mt-3 rounded-full bg-navy px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-40"
-      >
-        {submitProgress.isPending ? 'Submitting…' : 'Submit update'}
-      </button>
-    </form>
+    <Card>
+      <CardContent className="pt-5">
+        <form onSubmit={handleSubmit}>
+          <Label htmlFor="progress-text">Log your progress</Label>
+          <Textarea
+            id="progress-text"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={3}
+            placeholder="e.g. I finished The Complete SQL Bootcamp and feel comfortable with SQL now."
+          />
+          {error && <p className="mt-2 text-xs font-medium text-danger">{error}</p>}
+          <Button type="submit" variant="secondary" size="sm" disabled={submitProgress.isPending || !text.trim()} className="mt-3">
+            {submitProgress.isPending ? 'Submitting…' : 'Submit update'}
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
   )
 }

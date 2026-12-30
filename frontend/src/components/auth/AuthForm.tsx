@@ -2,6 +2,9 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 
 import { ErrorBanner } from '../common/ErrorBanner'
+import { Button } from '../ui/button'
+import { Input } from '../ui/input'
+import { Label } from '../ui/label'
 
 interface AuthFormProps {
   mode: 'login' | 'signup'
@@ -24,39 +27,31 @@ export function AuthForm({ mode, onSubmit, isPending, error }: AuthFormProps) {
     <form onSubmit={handleSubmit} className="space-y-4">
       {mode === 'signup' && (
         <div>
-          <label htmlFor="displayName" className="mb-1 block text-xs font-medium uppercase tracking-wide text-fg-muted">
-            Name (optional)
-          </label>
-          <input
+          <Label htmlFor="displayName">Name (optional)</Label>
+          <Input
             id="displayName"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="Ada Lovelace"
-            className="w-full rounded-lg border border-border bg-bg px-3.5 py-2.5 text-sm outline-none focus:border-navy"
           />
         </div>
       )}
 
       <div>
-        <label htmlFor="email" className="mb-1 block text-xs font-medium uppercase tracking-wide text-fg-muted">
-          Email
-        </label>
-        <input
+        <Label htmlFor="email">Email</Label>
+        <Input
           id="email"
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="w-full rounded-lg border border-border bg-bg px-3.5 py-2.5 text-sm outline-none focus:border-navy"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="mb-1 block text-xs font-medium uppercase tracking-wide text-fg-muted">
-          Password
-        </label>
-        <input
+        <Label htmlFor="password">Password</Label>
+        <Input
           id="password"
           type="password"
           required
@@ -64,19 +59,14 @@ export function AuthForm({ mode, onSubmit, isPending, error }: AuthFormProps) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••"
-          className="w-full rounded-lg border border-border bg-bg px-3.5 py-2.5 text-sm outline-none focus:border-navy"
         />
       </div>
 
       {error && <ErrorBanner message={error} />}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="w-full rounded-full bg-coral px-4 py-3 text-sm font-semibold text-white transition hover:bg-coral-dark disabled:opacity-50"
-      >
+      <Button type="submit" disabled={isPending} className="w-full">
         {isPending ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}
-      </button>
+      </Button>
     </form>
   )
 }

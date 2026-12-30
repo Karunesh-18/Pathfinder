@@ -17,15 +17,15 @@ export function RolesPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <h1 className="mb-1 text-2xl font-semibold">Explore roles</h1>
+      <h1 className="mb-1 font-display text-2xl font-extrabold">Explore roles</h1>
       <p className="mb-6 text-sm text-fg-muted">
         Browse the career tracks PathFinder currently has courses for, and set which one you're aiming toward.
       </p>
 
       {!profileQuery.isLoading && !hasProfile && (
-        <div className="mb-5 rounded-xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm">
+        <div className="mb-5 rounded-2xl border-2 border-coral/40 bg-coral/10 px-4 py-3.5 text-sm font-medium">
           Complete{' '}
-          <Link to="/onboarding" className="font-semibold text-coral-dark underline dark:text-coral-light">
+          <Link to="/onboarding" className="font-bold text-coral-dark underline">
             onboarding
           </Link>{' '}
           first to set a target role.
@@ -38,7 +38,7 @@ export function RolesPage() {
       )}
 
       {rolesQuery.data && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {rolesQuery.data.roles.map((role) => (
             <RoleCard
               key={role.role}

@@ -1,13 +1,35 @@
 import type { ReactNode } from 'react'
 
-export function FeatureCard({ icon, title, description }: { icon: ReactNode; title: string; description: string }) {
+import { cn } from '../../lib/cn'
+import { Card, CardContent } from '../ui/card'
+
+const TILE_TONES = ['bg-coral text-white', 'bg-navy text-white', 'bg-lime text-fg', 'bg-fg text-bg']
+
+export function FeatureCard({
+  icon,
+  title,
+  description,
+  index = 0,
+}: {
+  icon: ReactNode
+  title: string
+  description: string
+  index?: number
+}) {
   return (
-    <div className="rounded-2xl border border-border bg-bg-raised p-5 sm:p-6">
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-navy/10 text-navy dark:text-navy-light">
-        {icon}
-      </div>
-      <h3 className="mb-1 text-sm font-semibold">{title}</h3>
-      <p className="text-sm text-fg-muted">{description}</p>
-    </div>
+    <Card className={cn('transition hover:-translate-y-1 hover:shadow-pop-lg', index % 2 === 0 ? '-rotate-1' : 'rotate-1')}>
+      <CardContent className="pt-5 sm:pt-6">
+        <div
+          className={cn(
+            'mb-4 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-fg shadow-pop',
+            TILE_TONES[index % TILE_TONES.length],
+          )}
+        >
+          {icon}
+        </div>
+        <h3 className="mb-1.5 font-display text-base font-bold">{title}</h3>
+        <p className="text-sm leading-relaxed text-fg-muted">{description}</p>
+      </CardContent>
+    </Card>
   )
 }

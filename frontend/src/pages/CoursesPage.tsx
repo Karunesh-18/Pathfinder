@@ -1,3 +1,4 @@
+import { GitBranch } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -49,9 +50,12 @@ export function CoursesPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">Browse courses</h1>
-        <Link to="/courses/tree" className="text-sm font-medium text-navy hover:underline dark:text-navy-light">
-          View as skill tree →
+        <h1 className="font-display text-2xl font-extrabold">Browse courses</h1>
+        <Link
+          to="/courses/tree"
+          className="inline-flex items-center gap-1.5 rounded-full border-2 border-fg bg-lime px-3.5 py-1.5 text-sm font-bold text-fg shadow-pop transition hover:-translate-y-0.5"
+        >
+          <GitBranch className="h-4 w-4" /> View as skill tree
         </Link>
       </div>
       <p className="mb-6 text-sm text-fg-muted">

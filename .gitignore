@@ -20,3 +20,6 @@ build/
 
 .env
 .env.local
+
+# Local-only / sensitive files
+/-w

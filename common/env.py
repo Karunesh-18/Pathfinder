@@ -29,7 +29,7 @@ def load_env_file(path: Path = ENV_PATH) -> None:
         key, _, value = line.partition("=")
         key = key.strip()
         value = value.strip().strip('"').strip("'")
-        os.environ.setdefault(key, value)
+        os.environ[key] = value
 
 
 def get_database_url() -> str | None:

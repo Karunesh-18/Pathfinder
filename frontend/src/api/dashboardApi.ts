@@ -12,10 +12,10 @@ export function getSystemStatus() {
   return apiClient.get<SystemStatus>('/api/system/status')
 }
 
-export function useDashboard(learnerId: string | null, targetRole?: string) {
+export function useDashboard(learnerId: string | null, targetRole?: string, enabled = true) {
   return useQuery({
     queryKey: ['dashboard', learnerId, targetRole],
     queryFn: () => getDashboard(learnerId as string, targetRole),
-    enabled: !!learnerId,
+    enabled: !!learnerId && enabled,
   })
 }

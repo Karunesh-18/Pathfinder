@@ -37,8 +37,8 @@ export function SkillRadarChart({ points }: { points: SkillRadarPoint[] }) {
             tick={{ fill: AXIS_COLOR, fontSize: 10 }}
             axisLine={false}
           />
-          <Radar name="Required" dataKey="Required" stroke="#1e3a8a" fill="#1e3a8a" fillOpacity={0.15} />
-          <Radar name="Current" dataKey="Current" stroke="#fb7185" fill="#fb7185" fillOpacity={0.35} />
+          <Radar name="Required" dataKey="Required" stroke="#1e3a8a" strokeWidth={2} fill="#1e3a8a" fillOpacity={0.12} />
+          <Radar name="Current" dataKey="Current" stroke="#fb7185" strokeWidth={2.5} fill="#fb7185" fillOpacity={0.4} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Tooltip
             contentStyle={{ fontSize: 12, borderRadius: 8 }}
